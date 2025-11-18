@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Jam Tangan Farhan</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Toko Jam Tangan Farhan</h1>
+      <p>Jam tangan elegan & berkualitas untuk segala gaya dan aktivitas</p>
+    </header>
+
+    <main>
+      <section class="produk">
+        <h2>Koleksi Jam Tangan</h2>
+        <div class="daftar-produk" id="daftar-produk"></div>
+      </section>
+
+      <section class="keranjang">
+        <h2>🛒 Keranjang Belanja</h2>
+        <ul id="list-keranjang"></ul>
+        <p id="total">Total: Rp0</p>
+        <button id="checkout">Checkout</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2025 Toko Jam Tangan Farhan | Hubungi Kami:
+        <a href="https://wa.me/628569445006" target="_blank">
+          +62 856-9445-006 (WhatsApp)
+        </a>
+      </p>
+      <address>
+        <strong>Lokasi Toko Fisik:</strong><br />
+        Metro Pasar Baru, Lantai Dasar No. 125<br />
+        Jl. Samanhudi, Pasar Baru, Sawah Besar<br />
+        Kota Jakarta Pusat, DKI Jakarta 10710
+      </address>
+    </footer>
+
+    <script>
+      const produk = [
+        {
+          id: 1,
+          nama: "Swatch Original Wanita GR712 Sea Barcode",
+          harga: 989000,
+          stok: 8,
+          rating: 4.6,
+          gambar:
+            "https://images.tokopedia.net/img/cache/700/VqbcmM/2022/4/13/f9bd6f56-7e76-4512-a496-8ca242a932a4.jpg",
+        },
+        {
+          id: 2,
+          nama: "Casio G-Shock GMW Series Silver Stainless Steel",
+          harga: 6999000,
+          stok: 5,
+          rating: 4.8,
+          gambar:
+            "https://img.ncrsport.com/img/storage/large/GMW-B5000D-1DR-1.jpg?2022-09-30%2004:36:38",
+        },
+        {
+          id: 3,
+          nama: "Rolex Datejust Emas 16233 Pria Dial Merah",
+          harga: 6000000,
+          stok: 2,
+          rating: 5.0,
+          gambar:
+            "https://www.frostnyc.com/cdn/shop/products/redblack_1_900x.jpg?v=1742234098",
+        },
+        {
+          id: 4,
+          nama: "Swatch GN275 Verre-Toi Transparan",
+          harga: 1111000,
+          stok: 10,
+          rating: 4.5,
+          gambar:
+            "https://images.jamtangan.com/preset:sharp/resize:fit:462:492/dpr:1.5/width:462/height:492/resize:fit/plain/https://assets.jamtangan.com/images/product/swatch/GN275/1l_800x800.jpg",
+        },
+        {
+          id: 5,
+          nama: "GIRL BY ROY LICHTENSTEIN THE WATCH",
+          harga: 1899000,
+          stok: 6,
+          rating: 4.3,
+          gambar:
+            "https://dynamic.zacdn.com/bL6fg6M-mSHzUhh3iIvNx25-cM4=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/swatch-1389-2794315-2.jpg",
+        },
+        {
+          id: 6,
+          nama: "SWATCH NEON SKYCHART",
+          harga: 1299000,
+          stok: 4,
+          rating: 4.4,
+          gambar:
+            "https://dynamic.zacdn.com/7f-Xa-G0XbSXrgWZnKHvsZYoi2g=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/swatch-6363-1842415-2.jpg",
+        },
+        {
+          id: 7,
+          nama: "Seiko Chronograph Silver SNDC31P1",
+          harga: 2599000,
+          stok: 3,
+          rating: 4.7,
+          gambar:
+            "https://images.jamtangan.com/preset:sharp/dpr:1.5/width:756/resize:fit/plain/https://assets.jamtangan.com/images/product/seiko/SNDD31P1/1l_800x800.jpg",
+        },
+        {
+          id: 8,
+          nama: "Fossil Grant Chronograph Blue Dial FS5151",
+          harga: 2399000,
+          stok: 4,
+          rating: 4.5,
+          gambar:
+            "https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/img/VqbcmM/2025/1/17/8687138f-2c6b-418b-b7a0-ec65e18952af.jpg~tplv-aphluv4xwc-white-pad-v1:1600:1600.jpeg?lk3s=0ccea506&x-expires=1762836667&x-signature=KGxlE1H0XW8PV4Fov5ZrxV1ncLY%3D&x-signature-webp=FdkFOhH%2FtfNcSigdttRHTA7cR6Q%3D",
+        },
+        {
+          id: 9,
+          nama: "daniel Wellington Classic Sheffield 40mm",
+          harga: 1999000,
+          stok: 6,
+          rating: 4.4,
+          gambar:
+            "https://down-id.img.susercontent.com/file/id-11134207-7qul5-lhd3k7bits36f9@resize_w900_nl.webp",
+        },
+        {
+          id: 10,
+          nama: "Casio Edifice Chronograph Black Dial EFR-539BK",
+          harga: 2899000,
+          stok: 3,
+          rating: 4.6,
+          gambar:
+            "https://images.jamtangan.com/preset:sharp/resize:fit:462:492/dpr:1.5/width:462/height:492/resize:fit/plain/https://assets.jamtangan.com/images/product/edifice/EFR-539BK-1AVUDF/1l_800x800.jpg",
+        },
+        {
+          id: 11,
+          nama: "Tissot PRX Powermatic 80 Automatic Blue Dial",
+          harga: 9499000,
+          stok: 2,
+          rating: 4.9,
+          gambar:
+            "https://down-id.img.susercontent.com/file/sg-11134201-7rdxz-mdcxjeqtrdmf8b@resize_w900_nl.webp",
+        },
+        {
+          id: 12,
+          nama: "citizen Eco-Drive Chronograph CA0695-84E",
+          harga: 4299000,
+          stok: 3,
+          rating: 4.8,
+          gambar:
+            "https://images.jamtangan.com/preset:sharp/resize:fit:462:492/dpr:1.5/width:462/height:492/resize:fit/plain/https://assets.jamtangan.com/images/product/citizen/CA0695-84E/1l_800x800.jpg",
+        },
+      ];
+
+      const daftar = document.getElementById("daftar-produk");
+      const listKeranjang = document.getElementById("list-keranjang");
+      const totalElem = document.getElementById("total");
+      const checkoutBtn = document.getElementById("checkout");
+
+      let keranjang = [];
+
+      // Tampilkan produk
+      produk.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+                <img src="${p.gambar}" alt="${p.nama}">
+                <h3>${p.nama}</h3>
+                <p>Rp${p.harga.toLocaleString("id-ID")}</p>
+                <p>⭐ ${p.rating}</p>
+                <p>Stok: ${p.stok}</p>
+                <button onclick="tambahKeKeranjang(${
+                  p.id
+                })">Tambah ke Keranjang</button>
+              `;
+        daftar.appendChild(card);
+      });
+
+      // Tambah ke keranjang
+      function tambahKeKeranjang(id) {
+        const item = produk.find((p) => p.id === id);
+        const ada = keranjang.find((k) => k.id === id);
+        if (ada) ada.jumlah++;
+        else keranjang.push({ ...item, jumlah: 1 });
+        renderKeranjang();
+      }
+
+      // Tampilkan isi keranjang
+      function renderKeranjang() {
+        listKeranjang.innerHTML = "";
+        let total = 0;
+        keranjang.forEach((item) => {
+          total += item.harga * item.jumlah;
+          const li = document.createElement("li");
+          li.innerHTML = `
+                  ${item.nama} x${item.jumlah} = Rp${(
+            item.harga * item.jumlah
+          ).toLocaleString("id-ID")}
+                  <button onclick="hapusItem(${item.id})">Hapus</button>
+                `;
+          listKeranjang.appendChild(li);
+        });
+        totalElem.textContent = "Total: Rp" + total.toLocaleString("id-ID");
+      }
+
+      // Hapus produk dari keranjang
+      function hapusItem(id) {
+        keranjang = keranjang.filter((item) => item.id !== id);
+        renderKeranjang();
+      }
+
+      // Tombol checkout → kirim ke WhatsApp
+      checkoutBtn.addEventListener("click", () => {
+        if (keranjang.length === 0) {
+          alert("Keranjang masih kosong!");
+          return;
+        }
+
+        if (!confirm("Lanjutkan ke WhatsApp untuk checkout?")) return;
+
+        let pesan = "Halo, saya ingin memesan jam tangan berikut:%0A";
+        let total = 0;
+        keranjang.forEach((item) => {
+          pesan += `- ${item.nama} x${item.jumlah} = Rp${(
+            item.harga * item.jumlah
+          ).toLocaleString("id-ID")}%0A`;
+          total += item.harga * item.jumlah;
+        });
+        pesan += `%0ATotal: Rp${total.toLocaleString("id-ID")}%0ATerima kasih!`;
+
+        const nomor = "628569445006";
+        const url = `https://wa.me/${nomor}?text=${pesan}`;
+        window.open(url, "_blank");
+
+        keranjang = [];
+        renderKeranjang();
+      });
+    </script>
+  </body>
+</html>
